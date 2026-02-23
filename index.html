@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Pin | Premium T-Shirts</title>
+    <!-- ---------tailwind------------ -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- -----------google font---------- -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+    <!-- -------------font awesome------------ -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body { font-family: 'Noto Sans Bengali', sans-serif; }
+        .bg-dark-gradient { background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <nav class="bg-black text-white py-4 px-6 flex justify-between items-center sticky top-0 z-50 shadow-lg">
+        <div class="text-2xl font-bold text-yellow-500">Zero Pin</div>
+        <div class="hidden md:flex space-x-6 text-sm">
+            <a href="#" class="hover:text-yellow-500 transition">হোম</a>
+            <a href="#gallery" class="hover:text-yellow-500 transition">কালেকশন</a>
+            <a href="#order" class="hover:text-yellow-500 transition">অর্ডার</a>
+        </div>
+        <button class="bg-yellow-500 text-black px-4 py-2 rounded-full font-bold text-xs uppercase hover:bg-dark-gradient text-white">অর্ডার করুন</button>
+    </nav>
+
+    <header class="bg-dark-gradient text-white py-16 px-6 text-center md:flex md:items-center md:text-left md:justify-around">
+        <div class="md:max-w-xl">
+            <h1 class="text-4xl md:text-6xl font-bold text-yellow-500 mb-4">Zero Pin</h1>
+            <h2 class="text-xl md:text-2xl mb-6 font-light">স্টাইলিশ ও আরামদায়ক প্রিমিয়াম টি-শার্ট</h2>
+            <p class="text-gray-400 mb-8">আপনার স্টাইল ও আত্মবিশ্বাসের সাথে খাপ খায় এমন ডিজাইন। আজই বেছে নিন আপনার পছন্দেরটি!</p>
+            <a href="#order" class="inline-block bg-yellow-500 text-black px-8 py-3 rounded-full font-bold text-lg hover:bg-yellow-400 transition transform hover:scale-105 shadow-xl">এখনই কিনুন →</a>
+        </div>
+        <div class="mt-12 md:mt-0">
+            <img src="photo/WhatsApp Image 2025-10-20 at 09.34.40_925162ff.jpg" alt="Hero" class="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-4 border-yellow-500 shadow-2xl mx-auto">
+        </div>
+    </header>
+
+    <section class="py-16 px-4">
+        <div class="max-w-4xl mx-auto bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-dashed border-yellow-500 relative">
+            <div class="absolute top-4 left-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full animate-bounce">ধামাকা অফার!</div>
+            <div class="md:flex">
+                <div class="md:w-1/2">
+                    <img src="./photo/offer.img.jpeg" alt="Combo Offer" class="w-full h-full object-cover">
+                </div>
+                <div class="md:w-1/2 p-8 flex flex-col justify-center text-center md:text-left">
+                    <h3 class="text-3xl font-bold mb-2">সুপার সেভার কম্বো</h3>
+                    <p class="text-gray-600 mb-4">যেকোনো ২টি প্রিমিয়াম টি-শার্ট একসাথে কিনলেই পাচ্ছেন বিশাল ছাড়!</p>
+                    <div class="mb-6">
+                        <!-- <span class="text-gray-400 line-through text-xl mr-2">৳ ১১২০</span> -->
+                        <span class="text-4xl font-black text-red-600">৳ ১০৫০</span>
+                    </div>
+                    <!-- <div class="bg-green-100 text-green-700 font-bold py-2 px-4 rounded-lg inline-block mb-6">আপনার সাশ্রয় ৭০ টাকা!</div> -->
+                    <button onclick="selectCombo()" class="bg-black text-white w-full py-4 rounded-xl font-bold text-xl hover:bg-gray-800 transition shadow-lg">অফারটি অর্ডার করুন 🛒</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-12 bg-white">
+        <h2 class="text-3xl font-bold text-center mb-12 uppercase tracking-widest">এক্সক্লুসিভ কালেকশন</h2>
+        <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 px-6">
+            <div class="bg-gray-50 rounded-2xl p-4 shadow-sm hover:shadow-xl transition group">
+                <div class="relative overflow-hidden rounded-xl h-80 bg-white">
+                    <div class="absolute top-2 right-2 bg-yellow-500 text-black text-[10px] font-bold px-2 py-1 rounded">HOT</div>
+                    <img src="photo/ju 2.jpg" alt="Tshirt" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="mt-4 text-center">
+                    <h3 class="font-bold text-lg">Classic Black Khilafah</h3>
+                    <p class="text-red-600 font-bold text-xl mb-4">৳ 450</p>
+                    <button onclick="setProduct('Classic Black Khilafah', '280')" class="w-full bg-white border-2 border-black py-2 rounded-lg font-bold hover:bg-black hover:text-white transition">অর্ডার করুন 🛒</button>
+                </div>
+            </div>
+            <div class="bg-gray-50 rounded-2xl p-4 shadow-sm hover:shadow-xl transition group">
+                <div class="relative overflow-hidden rounded-xl h-80 bg-white">
+                    <div class="absolute top-2 right-2 bg-black text-white text-[10px] font-bold px-2 py-1 rounded">NEW</div>
+                    <img src="photo/img 2.jpg" alt="Tshirt" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="mt-4 text-center">
+                    <h3 class="font-bold text-lg">Pure White 9/11</h3>
+                    <p class="text-red-600 font-bold text-xl mb-4">৳ 450</p>
+                    <button onclick="setProduct('Pure White 9/11', '280')" class="w-full bg-white border-2 border-black py-2 rounded-lg font-bold hover:bg-black hover:text-white transition">অর্ডার করুন 🛒</button>
+                </div>
+            </div>
+             <div class="bg-gray-50 rounded-2xl p-4 shadow-sm hover:shadow-xl transition group">
+                <div class="relative overflow-hidden rounded-xl h-80 bg-white">
+                    <img src="photo/white-khilafah.jpg" alt="Tshirt" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="mt-4 text-center">
+                    <h3 class="font-bold text-lg">White Khilafah</h3>
+                    <p class="text-red-600 font-bold text-xl mb-4">৳ 450</p>
+                    <button onclick="setProduct('White Khilafah', '280')" class="w-full bg-white border-2 border-black py-2 rounded-lg font-bold hover:bg-black hover:text-white transition">অর্ডার করুন 🛒</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="order" class="py-16 px-4 bg-gray-100">
+        <div class="max-w-2xl mx-auto bg-white p-8 rounded-3xl shadow-2xl">
+            <h2 class="text-2xl font-bold text-center mb-8">অর্ডার ফর্মটি পূরণ করুন</h2>
+            <form id="order-form" action="https://formspree.io/f/xzzakpvq" method="POST" class="space-y-4">
+                <input type="text" name="name" placeholder="আপনার নাম" required class="w-full p-4 border rounded-xl focus:ring-2 focus:ring-yellow-500 outline-none">
+                <input type="text" name="phone" placeholder="মোবাইল নাম্বার" required class="w-full p-4 border rounded-xl focus:ring-2 focus:ring-yellow-500 outline-none">
+                <input type="text" name="address" placeholder="পরিপূর্ণ ঠিকানা" required class="w-full p-4 border rounded-xl focus:ring-2 focus:ring-yellow-500 outline-none">
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <select id="district" name="district" required class="p-4 border rounded-xl outline-none focus:ring-2 focus:ring-yellow-500"></select>
+                    <select id="upazila" name="upazila" required class="p-4 border rounded-xl outline-none focus:ring-2 focus:ring-yellow-500"></select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <select name="size" required class="p-4 border rounded-xl outline-none focus:ring-2 focus:ring-yellow-500">
+                        <option value="">সাইজ</option>
+                        <option value="M">M</option><option value="L">L</option>
+                        <option value="XL">XL</option>
+                         <option value="XXL">XXL</option>
+                    </select>
+ <!-- ---------------------color-----------------                    -->
+                    <select name="color" required class="p-4 border rounded-xl outline-none focus:ring-2 focus:ring-yellow-500">
+                        <option value="">কালার</option>
+                        <option value="Black">Black</option><option value="White">White</option>
+
+                    </select>
+<!-- -----------------------disign--------------------------
+  -->
+ <select name="color" required class="p-4 border rounded-xl outline-none focus:ring-2 focus:ring-yellow-500">
+                        <option value="">ডিজাইন</option>
+                        <option value="Khilafah">Khilafah</option><option value="911">Nine Eleveen</option>
+
+                    </select>
+                
+
+                <div class="flex items-center space-x-4">
+                    <label class="font-bold">পরিমাণ:</label>
+                    <input type="number" name="quantity" id="quantity" min="1" value="1" required class="w-20 p-2 border rounded-lg text-center font-bold">
+                </div>
+                </div>
+
+                 <!-- <input type="disign" name="product" id="selected-product">
+                <input type="hidden" name="price" id="selected-price"> -->
+    <!-- ------------texxt aria----------  ---------->
+    <textarea class="p-4 border rounded-xl outline-none focus:ring-2 focus:ring-yellow-500 pl-2 " name="বিস্তারিত লিখুন" id="text" cols="70" rows="6">বিস্তারিত লিখুন</textarea>
+
+                <button type="submit" class="w-full bg-black text-white py-4 rounded-xl font-bold text-xl hover:bg-yellow-500 hover:text-black transition transform active:scale-95 shadow-xl">কনফার্ম অর্ডার</button>
+            </form>
+            <p id="form-message" class="hidden text-center mt-4 text-green-600 font-bold text-lg">✅ অর্ডারটি সফলভাবে নেওয়া হয়েছে!</p>
+        </div>
+    </section>
+<!-- -------------------------footer--------------------- -->
+    <footer class="bg-black text-white pt-16 pb-8 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center border-b border-gray-800 pb-12 mb-8">
+            <div class="text-center md:text-left mb-8 md:mb-0">
+                <h3 class="text-3xl font-bold text-yellow-500 mb-2">Zero Pin</h3>
+                <p class="text-gray-400">প্রিমিয়াম কোয়ালিটি, সাশ্রয়ী মূল্য।</p>
+            </div>
+            <div class="text-center space-y-2">
+                <p class="text-yellow-500 font-bold"><i class="fa-solid fa-phone"></i> 01852220370</p>
+                <p class="text-gray-400 font-bold"><i class="fa-solid fa-envelope"></i> zeropin911@gmail.com</p>
+            </div>
+            <div class="flex space-x-6 mt-8 md:mt-0">
+                <a href="https://www.facebook.com/share/1D2XkUpgGY/" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-yellow-500 transition"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.instagram.com/zeropin_cloth?igsh=MTQ4N2NzZWo4anplMw==" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-yellow-500 transition"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="text-center text-gray-500 text-sm font-bold">
+            <p>&copy; 2025 Zero Pin | Developed by <a href="https://www.facebook.com/share/16X6kiiJJt/" target="_blank" class="text-yellow-500 font-bold">Imran Al Farabi</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
