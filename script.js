@@ -39,7 +39,7 @@ function selectCombo() {
         quantityInput.value = 2; // অফার অনুযায়ী ২ টি
 
         document.querySelector("#order").scrollIntoView({ behavior: "smooth" });
-        alert("অভিনন্দন! আপনি ১০৫০ টাকার স্পেশাল কম্বো অফারটি সিলেক্ট করেছেন।");
+        alert("অভিনন্দন! আপনি 500 টাকার স্পেশাল কম্বো অফারটি সিলেক্ট করেছেন।");
     }
 }
 
@@ -161,7 +161,7 @@ if (orderForm) {
                 // ইনপুট রিসেট
                 document.getElementById("selected-product").value = "";
                 document.getElementById("selected-price").value = "";
-                document.getElementById("quantity").value = 1;
+                document.getElementById("quantity").value =1;
                 
                 alert("ধন্যবাদ! আপনার অর্ডারটি সফলভাবে নেওয়া হয়েছে।");
             } else {
