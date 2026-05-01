@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zero Pin | প্রিমিয়াম টি-শার্ট</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Zero Pin | Premium Streetwear</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+Bengali:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+Bengali:wght@300;400;600;700&family=Space+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <script>
@@ -15,205 +14,185 @@
                 extend: {
                     colors: {
                         gold: '#d4a843',
-                        dark: '#0a0a0a',
-                        grayMid: '#1a1a1a',
+                        dark: '#050505',
+                        accent: '#1a1a1a',
                     },
                     fontFamily: {
                         display: ['Bebas Neue', 'cursive'],
                         body: ['Noto Sans Bengali', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
                     }
                 }
             }
         }
     </script>
+    <style>
+        .gold-gradient {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 168, 67, 0.1);
+        }
+    </style>
 </head>
-<body class="bg-dark text-stone-100 font-body">
+<body class="bg-dark text-stone-200 font-body overflow-x-hidden">
 
-    <!-- Navbar -->
-    <nav class="fixed w-full z-50 bg-dark/90 backdrop-blur-md border-b border-gold/20 px-6 py-4 flex justify-between items-center">
-        <a href="#" class="font-display text-3xl tracking-widest text-gold">ZERO_PIN</a>
-        <ul class="hidden md:flex space-x-8 text-xs tracking-widest uppercase text-stone-400">
-            <li><a href="#home" class="hover:text-gold transition">হোম</a></li>
-            <li><a href="#gallery" class="hover:text-gold transition">কালেকশন</a></li>
-            <li><a href="#order" class="hover:text-gold transition">অর্ডার</a></li>
-        </ul>
-        <a href="#order" class="bg-gold text-dark px-5 py-2 text-xs font-bold uppercase tracking-tighter hover:bg-white transition duration-300">অর্ডার করুন</a>
+    <!-- Glowing Background Effect -->
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-[-1]">
+        <div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-gold/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-gold/5 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-gold/10 px-6 py-4 flex justify-between items-center">
+        <a href="#" class="font-display text-3xl tracking-[0.2em] gold-gradient">ZERO PIN</a>
+        <div class="hidden md:flex space-x-10 font-mono text-[10px] tracking-[3px] uppercase">
+            <a href="#home" class="hover:text-gold transition">Home</a>
+            <a href="#gallery" class="hover:text-gold transition">Collection</a>
+            <a href="#order" class="hover:text-gold transition">Order</a>
+        </div>
+        <a href="#order" class="hidden sm:block relative group">
+            <div class="absolute -inset-0.5 bg-gold rounded blur opacity-30 group-hover:opacity-100 transition duration-500"></div>
+            <button class="relative bg-dark text-gold px-6 py-2 text-[10px] font-bold uppercase tracking-widest border border-gold/50">Shop Now</button>
+        </a>
     </nav>
 
     <!-- Hero Section -->
-    <header id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden px-6">
-        <div class="absolute font-display text-[20vw] text-gold/5 whitespace-nowrap select-none pointer-events-none">ZERO PIN</div>
-        <div class="relative text-center">
-            <span class="inline-block border border-gold/40 text-gold text-[10px] tracking-[4px] px-3 py-1 mb-6">✦ বাংলাদেশ এক্সক্লুসিভ ✦</span>
-            <h1 class="font-display text-7xl md:text-9xl leading-none tracking-tighter mb-4">ZERO <br><span class="text-gold">PIN</span></h1>
-            <p class="text-stone-400 text-lg mb-8">স্টাইলিশ, আরামদায়ক, অনন্য প্রিমিয়াম টি-শার্ট</p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="#gallery" class="bg-gold text-dark px-8 py-3 font-bold uppercase text-xs tracking-widest hover:scale-105 transition">কালেকশন দেখুন</a>
-                <a href="#order" class="border border-gold text-gold px-8 py-3 uppercase text-xs tracking-widest hover:bg-gold/10 transition">এখনই অর্ডার</a>
-            </div>
-        </div>
-    </header>
-
-    <!-- Product Gallery -->
-    <section id="gallery" class="py-20 px-6 max-w-6xl mx-auto">
-        <div class="text-center mb-16">
-            <p class="text-gold text-xs tracking-[5px] uppercase mb-2">নতুন কালেকশন</p>
-            <h2 class="font-display text-5xl">এক্সক্লুসিভ ডিজাইন</h2>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Product Card 1 -->
-            <div class="bg-grayMid border border-white/5 hover:border-gold/50 transition duration-500 group">
-                <div class="relative overflow-hidden aspect-[3/4] bg-stone-900">
-                    <img src="photo/ju 2.jpg" alt="Classic Black" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    <span class="absolute top-4 right-4 bg-red-600 text-white text-[10px] font-bold px-2 py-1">HOT</span>
-                </div>
-                <div class="p-6">
-                    <h3 class="font-display text-2xl tracking-wider mb-1">CLASSIC BLACK</h3>
-                    <p class="text-gold font-display text-3xl mb-4">৳ 320</p>
-                    <button onclick="setProduct('Classic Black', '320')" class="w-full border border-gold/40 py-2 text-xs uppercase tracking-widest text-gold hover:bg-gold hover:text-dark transition">অর্ডার করুন</button>
-                </div>
-            </div>
-
-            <!-- Product Card 2 -->
-            <div class="bg-grayMid border border-white/5 hover:border-gold/50 transition duration-500 group">
-                <div class="relative overflow-hidden aspect-[3/4] bg-stone-900">
-                    <img src="photo/img 2.jpg" alt="Pure White" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    <span class="absolute top-4 right-4 bg-gold text-dark text-[10px] font-bold px-2 py-1">NEW</span>
-                </div>
-                <div class="p-6">
-                    <h3 class="font-display text-2xl tracking-wider mb-1">PURE WHITE</h3>
-                    <p class="text-gold font-display text-3xl mb-4">৳ 320</p>
-                    <button onclick="setProduct('Pure White', '320')" class="w-full border border-gold/40 py-2 text-xs uppercase tracking-widest text-gold hover:bg-gold hover:text-dark transition">অর্ডার করুন</button>
-                </div>
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20">
+        <div class="absolute font-display text-[25vw] leading-none opacity-[0.03] select-none gold-gradient">STREETWEAR</div>
+        <div class="text-center z-10 px-6">
+            <p class="font-mono text-gold text-[10px] tracking-[6px] uppercase mb-4 animate-pulse">✦ New Arrival 2026 ✦</p>
+            <h1 class="font-display text-[12vw] md:text-[8vw] leading-none tracking-tighter mb-6">
+                DEFINING <br><span class="gold-gradient">THE SILENCE</span>
+            </h1>
+            <p class="max-w-md mx-auto text-stone-500 text-sm md:text-base mb-10 leading-relaxed uppercase tracking-wider">
+                Premium craftsmanship meets aesthetic design. Elevate your identity with Zero Pin.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#gallery" class="bg-gold text-dark font-bold px-10 py-4 text-xs uppercase tracking-widest hover:bg-stone-100 transition duration-500">
+                    Explore Drop
+                </a>
+                <a href="#order" class="border border-white/20 hover:border-gold px-10 py-4 text-xs uppercase tracking-widest transition duration-500">
+                    Quick Order
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Order Form Section -->
-    <section id="order" class="py-20 px-6 bg-stone-900/50">
-        <div class="max-w-xl mx-auto bg-grayMid border border-gold/20 p-8">
-            <div id="selected-bar" class="hidden mb-8 p-4 bg-gold/10 border-l-4 border-gold items-center justify-between">
-                <div>
-                    <p id="selected-display-name" class="font-display text-xl text-gold"></p>
-                    <p class="text-xs text-stone-400">মূল্য: <span id="selected-display-price"></span> টাকা</p>
+    <!-- Collection Section -->
+    <section id="gallery" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-6">
+            <div>
+                <span class="font-mono text-gold text-[10px] tracking-[5px] uppercase">Curated Drop</span>
+                <h2 class="font-display text-6xl mt-2">COLLECTION_01</h2>
+            </div>
+            <div class="h-[1px] flex-grow bg-gold/20 mx-10 hidden md:block"></div>
+            <p class="text-stone-500 text-xs uppercase tracking-widest">Selected items only</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- Product 1 -->
+            <div class="group relative">
+                <div class="relative overflow-hidden bg-accent aspect-[4/5]">
+                    <img src="photo/ju 2.jpg" alt="Classic Black" class="w-full h-full object-cover transition duration-1000 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent opacity-60"></div>
+                    <div class="absolute bottom-8 left-8">
+                        <h3 class="font-display text-4xl mb-2 tracking-wide">CLASSIC BLACK</h3>
+                        <p class="font-mono text-gold text-lg">৳ 320.00</p>
+                    </div>
                 </div>
-                <i class="fas fa-check-circle text-gold text-2xl"></i>
+                <button onclick="setProduct('Classic Black', '320')" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white text-dark font-bold px-8 py-4 text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all duration-500 hover:bg-gold translate-y-4 group-hover:translate-y-0">
+                    Add to Cart
+                </button>
             </div>
 
-            <form id="order-form" action="https://formspree.io/f/xzzakpvq" method="POST" class="space-y-5">
+            <!-- Product 2 -->
+            <div class="group relative">
+                <div class="relative overflow-hidden bg-accent aspect-[4/5]">
+                    <img src="photo/img 2.jpg" alt="Pure White" class="w-full h-full object-cover transition duration-1000 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent opacity-60"></div>
+                    <div class="absolute bottom-8 left-8">
+                        <h3 class="font-display text-4xl mb-2 tracking-wide">PURE WHITE</h3>
+                        <p class="font-mono text-gold text-lg">৳ 320.00</p>
+                    </div>
+                </div>
+                <button onclick="setProduct('Pure White', '320')" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white text-dark font-bold px-8 py-4 text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all duration-500 hover:bg-gold translate-y-4 group-hover:translate-y-0">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section id="order" class="py-32 px-6">
+        <div class="max-w-2xl mx-auto glass p-10 md:p-16 relative">
+            <div class="absolute top-0 right-0 p-4 font-mono text-[8px] text-gold/30 uppercase tracking-[4px]">Secure Checkout</div>
+            
+            <div id="selected-bar" class="hidden mb-12 flex justify-between items-center border-b border-gold/20 pb-6">
+                <div>
+                    <p class="font-mono text-gold text-[10px] tracking-widest uppercase mb-1">Selected Piece</p>
+                    <h4 id="selected-display-name" class="font-display text-3xl"></h4>
+                </div>
+                <p id="selected-display-price" class="font-display text-4xl text-stone-400"></p>
+            </div>
+
+            <form id="order-form" action="https://formspree.io/f/xzzakpvq" method="POST" class="space-y-8">
                 <input type="hidden" name="Product" id="hidden-product-name">
                 <input type="hidden" name="Price" id="hidden-product-price">
 
-                <div>
-                    <label class="block text-gold text-[10px] uppercase tracking-widest mb-2">আপনার নাম</label>
-                    <input type="text" name="Name" class="w-full bg-dark border border-white/10 p-3 outline-none focus:border-gold transition" required>
-                </div>
-                <div>
-                    <label class="block text-gold text-[10px] uppercase tracking-widest mb-2">মোবাইল নাম্বার</label>
-                    <input type="tel" name="Phone" class="w-full bg-dark border border-white/10 p-3 outline-none focus:border-gold transition" required>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-gold text-[10px] uppercase tracking-widest mb-2">জেলা</label>
-                        <select id="district" name="District" class="w-full bg-dark border border-white/10 p-3 outline-none focus:border-gold transition text-sm" required>
-                            <option value="">সিলেক্ট</option>
-                        </select>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="relative group">
+                        <input type="text" name="Name" placeholder="Full Name" class="w-full bg-transparent border-b border-white/10 py-3 outline-none focus:border-gold transition text-sm" required>
                     </div>
-                    <div>
-                        <label class="block text-gold text-[10px] uppercase tracking-widest mb-2">উপজেলা</label>
-                        <select id="upazila" name="Upazila" class="w-full bg-dark border border-white/10 p-3 outline-none focus:border-gold transition text-sm disabled:opacity-50" required disabled>
-                            <option value="">সিলেক্ট</option>
-                        </select>
+                    <div class="relative group">
+                        <input type="tel" name="Phone" placeholder="Phone Number" class="w-full bg-transparent border-b border-white/10 py-3 outline-none focus:border-gold transition text-sm" required>
                     </div>
                 </div>
-                <button type="submit" id="submit-btn" class="w-full bg-gold text-dark font-bold py-4 uppercase tracking-widest hover:bg-white transition duration-300">কনফার্ম অর্ডার</button>
+
+                <div class="relative">
+                    <input type="text" name="Address" placeholder="Full Delivery Address" class="w-full bg-transparent border-b border-white/10 py-3 outline-none focus:border-gold transition text-sm" required>
+                </div>
+
+                <div class="grid grid-cols-2 gap-8">
+                    <select id="district" name="District" class="bg-dark border-b border-white/10 py-3 outline-none focus:border-gold text-xs uppercase tracking-widest" required>
+                        <option value="">District</option>
+                    </select>
+                    <select id="upazila" name="Upazila" class="bg-dark border-b border-white/10 py-3 outline-none focus:border-gold text-xs uppercase tracking-widest disabled:opacity-30" required disabled>
+                        <option value="">Area</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="submit-btn" class="w-full group relative overflow-hidden bg-gold text-dark font-bold py-5 uppercase tracking-[5px] text-xs transition duration-500">
+                    <span class="relative z-10">Confirm Order</span>
+                    <div class="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                </button>
             </form>
 
-            <div id="form-success" class="hidden text-center py-10">
-                <i class="fas fa-heart text-gold text-4xl mb-4"></i>
-                <h3 class="font-display text-3xl mb-2">অর্ডার সফল হয়েছে!</h3>
-                <p class="text-stone-400 text-sm">আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।</p>
+            <div id="form-success" class="hidden text-center py-20">
+                <div class="mb-6 inline-block p-4 rounded-full border border-gold/30">
+                    <i class="fas fa-check text-gold text-3xl"></i>
+                </div>
+                <h3 class="font-display text-4xl mb-4 gold-gradient">Order Received</h3>
+                <p class="text-stone-500 text-xs uppercase tracking-[3px]">Our team will contact you shortly.</p>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="py-10 border-t border-white/5 text-center">
-        <p class="font-display text-2xl text-gold tracking-widest mb-4">ZERO PIN</p>
-        <div class="flex justify-center space-x-6 mb-6">
-            <a href="#" class="text-stone-500 hover:text-gold transition"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" class="text-stone-500 hover:text-gold transition"><i class="fab fa-instagram"></i></a>
+    <footer class="py-20 border-t border-white/5 text-center">
+        <h2 class="font-display text-4xl gold-gradient tracking-[10px] mb-8">ZERO PIN</h2>
+        <div class="flex justify-center gap-8 mb-10 text-stone-500">
+            <a href="#" class="hover:text-gold transition"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="hover:text-gold transition"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover:text-gold transition"><i class="fab fa-tiktok"></i></a>
         </div>
-        <p class="text-[10px] text-stone-600 uppercase tracking-widest">© 2026 Zero Pin. All Rights Reserved.</p>
+        <p class="font-mono text-[8px] text-stone-700 uppercase tracking-[5px]">&copy; 2026 Zero Pin Archive. Developed by Imran.</p>
     </footer>
 
-    <!-- JavaScript লজিক -->
-    <script>
-        const locations = {
-            "ঢাকা": ["সাভার", "ধামরাই", "কেরানীগঞ্জ", "দোহার", "নবাবগঞ্জ"],
-            "চট্টগ্রাম": ["হাটহাজারী", "পটিয়া", "রাউজান", "সীতাকুণ্ড"],
-            "কুমিল্লা": ["চৌদ্দগ্রাম", "লাকসাম", "দাউদকান্দি"],
-            "সিলেট": ["বিয়ানীবাজার", "গোলাপগঞ্জ", "ফেঞ্চুগঞ্জ"]
-        };
-
-        const districtSelect = document.getElementById('district');
-        const upazilaSelect = document.getElementById('upazila');
-
-        // জেলা লিস্ট তৈরি
-        Object.keys(locations).forEach(dist => {
-            districtSelect.add(new Option(dist, dist));
-        });
-
-        // জেলা অনুযায়ী উপজেলা লোড
-        districtSelect.onchange = function() {
-            upazilaSelect.innerHTML = '<option value="">সিলেক্ট</option>';
-            if (this.value) {
-                upazilaSelect.disabled = false;
-                locations[this.value].forEach(upz => upazilaSelect.add(new Option(upz, upz)));
-            } else {
-                upazilaSelect.disabled = true;
-            }
-        };
-
-        // প্রোডাক্ট সিলেক্ট
-        function setProduct(name, price) {
-            const bar = document.getElementById('selected-bar');
-            bar.classList.remove('hidden');
-            bar.classList.add('flex');
-            
-            document.getElementById('selected-display-name').innerText = name;
-            document.getElementById('selected-display-price').innerText = price;
-            document.getElementById('hidden-product-name').value = name;
-            document.getElementById('hidden-product-price').value = price;
-            
-            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // ফর্ম সাবমিশন
-        const form = document.getElementById('order-form');
-        form.onsubmit = async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('submit-btn');
-            btn.innerText = "অর্ডার প্রসেস হচ্ছে...";
-            btn.disabled = true;
-
-            const response = await fetch(form.action, {
-                method: 'POST',
-                body: new FormData(form),
-                headers: { 'Accept': 'application/json' }
-            });
-
-            if (response.ok) {
-                form.classList.add('hidden');
-                document.getElementById('selected-bar').classList.add('hidden');
-                document.getElementById('form-success').classList.remove('hidden');
-            } else {
-                alert("দুঃখিত, আবার চেষ্টা করুন।");
-                btn.disabled = false;
-                btn.innerText = "কনফার্ম অর্ডার";
-            }
-        };
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
