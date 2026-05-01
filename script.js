@@ -1,74 +1,81 @@
-// Motion.js Animation Setup
-const { animate } = Motion;
-
-// ১. পপ-আপ ওপেন করার ফাংশন
-function openDetails(name, price, edition, img, desc) {
-    const modal = document.getElementById('productModal');
-    document.getElementById('modalTitle').innerText = name;
-    document.getElementById('modalPrice').innerText = '৳ ' + price;
-    document.getElementById('modalEdition').innerText = edition;
-    document.getElementById('modalImg').src = img;
-    document.getElementById('modalDesc').innerText = desc;
-    
-    // অর্ডার বাটনের লজিক
-    document.getElementById('modalBuyBtn').onclick = function() {
-        closeModal();
-        selectProduct(name);
-    };
-
-    modal.classList.add('active');
-    
-    // ওপেনিং অ্যানিমেশন
-    animate("#productModal > div", { scale: [0.9, 1], opacity: [0, 1] }, { duration: 0.4 });
-    document.body.style.overflow = 'hidden'; // স্ক্রল বন্ধ
-}
-
-// ২. পপ-আপ বন্ধ করার ফাংশন
-function closeModal() {
-    const modal = document.getElementById('productModal');
-    animate("#productModal > div", { scale: 0.9, opacity: 0 }, { duration: 0.3 }).finished.then(() => {
-        modal.classList.remove('active');
-        document.body.style.overflow = 'auto'; // স্ক্রল চালু
-    });
-}
-
-// ৩. জুম লজিক (মাউস মুভমেন্ট ট্র্যাকিং)
-const zoomArea = document.getElementById('zoomArea');
-const modalImg = document.getElementById('modalImg');
-
-zoomArea.onmousemove = function(e) {
-    const { left, top, width, height } = zoomArea.getBoundingClientRect();
-    const x = ((e.pageX - left) / width) * 100;
-    const y = ((e.pageY - top) / height) * 100;
-    
-    modalImg.style.transformOrigin = `${x}% ${y}%`;
-    modalImg.style.transform = "scale(2.5)";
+// ১. ডাটাবেস (Location Data)
+const locations = {
+    "ঢাকা": ["সাভার", "ধামরাই", "কেরানীগঞ্জ", "উত্তরা", "ধানমন্ডি", "মিরপুর", "বনানী"],
+    "চট্টগ্রাম": ["হাটহাজারী", "পটিয়া", "রাউজান", "সীতাকুণ্ড", "বোয়ালখালী", "পাঁচলাইশ"],
+    "কুমিল্লা": ["চৌদ্দগ্রাম", "লাকসাম", "দাউদকান্দি", "বরুড়া", "হোমনা"],
+    "সিলেট": ["বিয়ানীবাজার", "গোলাপগঞ্জ", "ফেঞ্চুগঞ্জ", "কানাইঘাট", "জৈন্তাপুর"]
 };
 
-zoomArea.onmouseleave = function() {
-    modalImg.style.transform = "scale(1)";
-    modalImg.style.transformOrigin = "center center";
-};
+// ২. এলিমেন্ট সিলেকশন
+const districtSelect = document.getElementById('district');
+const upazilaSelect = document.getElementById('upazila');
+const orderForm = document.getElementById('order-form');
+const submitBtn = document.getElementById('submit-btn');
 
-// ৪. প্রোডাক্ট সিলেক্ট করে অর্ডার ফর্মে নিয়ে যাওয়া
-function selectProduct(name) {
-    const selectionBox = document.getElementById('productSelectionBox');
-    selectionBox.classList.remove('hidden');
-    document.getElementById('displayProductName').innerText = "অর্ডার হচ্ছে: " + name;
-    document.getElementById('hiddenProductInput').value = name;
+// ৩. জেলা ড্রপডাউন লোড
+Object.keys(locations).sort().forEach(dist => {
+    districtSelect.add(new Option(dist, dist));
+});
+
+// ৪. জেলা পরিবর্তনের লজিক
+districtSelect.addEventListener('change', function() {
+    upazilaSelect.innerHTML = '<option value="">Area</option>';
+    if (this.value) {
+        upazilaSelect.disabled = false;
+        locations[this.value].sort().forEach(upz => {
+            upazilaSelect.add(new Option(upz, upz));
+        });
+    } else {
+        upazilaSelect.disabled = true;
+    }
+});
+
+// ৫. পণ্য নির্বাচন ফাংশন
+function setProduct(name, price) {
+    const bar = document.getElementById('selected-bar');
+    const nameDisplay = document.getElementById('selected-display-name');
+    const priceDisplay = document.getElementById('selected-display-price');
+    const hiddenName = document.getElementById('hidden-product-name');
+    const hiddenPrice = document.getElementById('hidden-product-price');
+
+    bar.classList.remove('hidden');
+    bar.classList.add('flex');
     
-    // স্মুথ স্ক্রল
+    nameDisplay.innerText = name;
+    priceDisplay.innerText = "৳" + price;
+    hiddenName.value = name;
+    hiddenPrice.value = price;
+    
+    // Smooth Scroll to Form
     document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
 }
 
-// ৫. ব্যাকগ্রাউন্ডে ক্লিক করলে পপ-আপ বন্ধ হবে
-document.getElementById('productModal').onclick = function(e) {
-    if (e.target === this) closeModal();
-};
+// ৬. ফর্ম সাবমিশন (Ajax/Fetch)
+orderForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    submitBtn.innerText = "Processing...";
+    submitBtn.disabled = true;
 
-// ৬. ফর্ম সাবমিশন কনফার্মেশন
-document.getElementById('orderForm').onsubmit = function() {
-    const btn = this.querySelector('button');
-    btn.innerText = "অর্ডার প্রসেস হচ্ছে...";
-    btn.style.opacity = "0.7";
-};
+    const formData = new FormData(orderForm);
+    
+    try {
+        const response = await fetch(orderForm.action, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+            orderForm.classList.add('hidden');
+            document.getElementById('selected-bar').classList.add('hidden');
+            document.getElementById('form-success').classList.remove('hidden');
+        } else {
+            throw new Error('Submission Failed');
+        }
+    } catch (error) {
+        alert("Something went wrong. Please try again.");
+        submitBtn.disabled = false;
+        submitBtn.innerText = "Confirm Order";
+    }
+});
